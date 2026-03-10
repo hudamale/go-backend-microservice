@@ -16,3 +16,15 @@ services:
       MYSQL_DATABASE: appdb
     ports:
       - "3306:3306"
+
+  migrate:
+    image: migrate/migrate
+    volumes:
+      - ./migrations:/migrations
+    command: [
+      "-path", "/migrations",
+      "-database", "mysql://root:password@tcp(mysql:3306)/appdb",
+      "up"
+    ]
+    depends_on:
+      - mysql

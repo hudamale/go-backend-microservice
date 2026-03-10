@@ -14,3 +14,11 @@ Production-ready backend microservice built with Go.
 
 ```bash
 docker-compose up --build
+
+API Endpoints
+
+GET /users
+GET /users/:id
+POST /users
+PUT /users/:id
+DELETE /users/:id
